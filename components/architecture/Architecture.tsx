@@ -28,7 +28,6 @@ const pillars = [
 export default function Architecture() {
     return (
         <section className="bg-[#0B0B0E] py-32 px-6 md:px-12 relative z-20">
-
             <div className="max-w-7xl mx-auto mb-24 md:mb-32">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
@@ -65,7 +64,6 @@ export default function Architecture() {
                     </motion.div>
                 ))}
             </div>
-
         </section>
     );
 }

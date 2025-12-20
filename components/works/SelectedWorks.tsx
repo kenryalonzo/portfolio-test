@@ -7,7 +7,7 @@ const projects = [
         title: "Doualair",
         role: "Frontend Architecture · Internal Ops",
         impact: "Designed to scale clarity across complex operations.",
-        color: "bg-emerald-950/30" // Placeholder mood color
+        color: "bg-emerald-950/30"
     },
     {
         title: "Cynthia Cosmétique",
@@ -26,7 +26,6 @@ const projects = [
 export default function SelectedWorks() {
     return (
         <div className="bg-[#0B0B0E] relative z-20 pb-20">
-
             {/* Section Title */}
             <div className="pt-32 pb-20 px-6 text-center">
                 <span className="text-sm text-zinc-500 tracking-[0.2em] uppercase">Selected Works</span>
@@ -42,7 +41,6 @@ export default function SelectedWorks() {
                     />
                 ))}
             </div>
-
         </div>
     );
 }
