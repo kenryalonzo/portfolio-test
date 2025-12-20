@@ -2,6 +2,7 @@ import Hero from '@/components/hero/Hero';
 import Vision from '@/components/vision/Vision';
 import SelectedWorks from '@/components/works/SelectedWorks';
 import Architecture from '@/components/architecture/Architecture';
+import FinalCall from '@/components/contact/FinalCall';
 
 export default function Home() {
   return (
@@ -16,10 +17,8 @@ export default function Home() {
       {/* Act IV */}
       <Architecture />
 
-      {/* Final Act Spacer */}
-      <div className="h-[50vh] flex items-center justify-center text-white/20">
-        Final Call Coming Soon...
-      </div>
+      {/* Act V */}
+      <FinalCall />
     </main>
   );
 }
