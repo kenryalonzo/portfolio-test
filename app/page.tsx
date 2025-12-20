@@ -1,6 +1,7 @@
 import Hero from '@/components/hero/Hero';
 import Vision from '@/components/vision/Vision';
 import SelectedWorks from '@/components/works/SelectedWorks';
+import Architecture from '@/components/architecture/Architecture';
 
 export default function Home() {
   return (
@@ -12,9 +13,12 @@ export default function Home() {
       {/* Act III */}
       <SelectedWorks />
 
-      {/* Short spacer to allow scrolling past Act III for now */}
+      {/* Act IV */}
+      <Architecture />
+
+      {/* Final Act Spacer */}
       <div className="h-[50vh] flex items-center justify-center text-white/20">
-        Act IV Coming Soon...
+        Final Call Coming Soon...
       </div>
     </main>
   );

@@ -1,51 +1,46 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useSpring, MotionValue } from 'framer-motion';
+import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 
 export default function Vision() {
     const containerRef = useRef<HTMLDivElement>(null);
+
+    // Use 'start start' to begin counting when the section hits the top of the viewport
+    // and 'end end' when it leaves. 
+    // Given h-[300vh] and sticky h-screen, we have 200vh of scrollable "time".
     const { scrollYProgress } = useScroll({
         target: containerRef,
-        offset: ['start end', 'end end'] // Trigger as it enters view until it fully leaves
+        offset: ['start start', 'end end']
     });
 
-    // Smooth scroll progress for fluidity
     const smoothProgress = useSpring(scrollYProgress, {
         stiffness: 40,
         damping: 20
     });
 
-    // Helper to create fade in/out ranges
-    const useMessageAnim = (start: number, end: number) => {
-        // Reveal slightly before 'start', hold, then fade out slightly after 'end' if needed
-        // The instructions imply a cumulative reveal or holding the thought.
-        // "Each line fades in gently, then holds" -> We will keep them visible until the very end or fade previous ones out?
-        // "Prompt: Lines appear progressively... No fast motion"
-        // Let's make them appear and stay effectively, or fade very late.
-
-        // Config: Fade IN between start and start+0.1.
-        // We keep them visible.
+    const useMessageAnim = (start: number) => {
+        // Reveal slightly after start
         const opacity = useTransform(smoothProgress, [start, start + 0.1], [0, 1]);
         const y = useTransform(smoothProgress, [start, start + 0.1], [20, 0]);
-
         return { opacity, y };
     };
 
-    // 1. "I don’t start with code."
-    const line1 = useMessageAnim(0.15, 0.25);
+    // Adjusted ranges to span the full scroll distance better
+    // 0.0 - 0.2: Init
+    // 0.2: "I don't start with code"
+    const line1 = useMessageAnim(0.1);
 
-    // 2. "I start with intention." (Emphasis)
-    const line2 = useMessageAnim(0.30, 0.40);
+    // 0.35: "I start with intention"
+    const line2 = useMessageAnim(0.3);
 
-    // 3. "I observe. / I question. / I design before I build."
-    // Sequential short lines
-    const line3a = useMessageAnim(0.45, 0.50);
-    const line3b = useMessageAnim(0.50, 0.55);
-    const line3c = useMessageAnim(0.55, 0.60);
+    // 0.5 - 0.65: "I observe..." (Group)
+    const line3a = useMessageAnim(0.5);
+    const line3b = useMessageAnim(0.55);
+    const line3c = useMessageAnim(0.6);
 
-    // 4. "Clarity creates trust. / Precision creates emotion."
-    const line4 = useMessageAnim(0.70, 0.80);
+    // 0.8: "Clarity creates trust..."
+    const line4 = useMessageAnim(0.75);
 
     return (
         <section ref={containerRef} className="relative h-[300vh] bg-[#0B0B0E] text-zinc-200">

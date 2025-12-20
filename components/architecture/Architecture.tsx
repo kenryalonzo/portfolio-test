@@ -1,0 +1,71 @@
+'use client';
+
+import { motion } from 'framer-motion';
+
+const pillars = [
+    {
+        title: "Structure",
+        philosophy: "Scalable. Resilient. Intentional.",
+        description: "I design systems before interfaces, ensuring clarity, performance, and longevity across every experience."
+    },
+    {
+        title: "Motion",
+        philosophy: "Emotion through movement.",
+        description: "Motion is never decorative. It guides attention, creates rhythm, and reinforces meaning."
+    },
+    {
+        title: "Experience",
+        philosophy: "Designed for humans.",
+        description: "Every interaction is deliberate. From first scroll to final action, the experience remains coherent and intuitive."
+    },
+    {
+        title: "Execution",
+        philosophy: "Precision over speed.",
+        description: "Clean architecture, thoughtful implementation, and details that hold up over time."
+    }
+];
+
+export default function Architecture() {
+    return (
+        <section className="bg-[#0B0B0E] py-32 px-6 md:px-12 relative z-20">
+
+            <div className="max-w-7xl mx-auto mb-24 md:mb-32">
+                <motion.h2
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="text-sm md:text-base text-zinc-500 tracking-[0.2em] uppercase text-center md:text-left"
+                >
+                    The Architecture
+                </motion.h2>
+            </div>
+
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 md:gap-y-32">
+                {pillars.map((pillar, index) => (
+                    <motion.div
+                        key={pillar.title}
+                        initial={{ opacity: 0, y: 30 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ margin: "-10%" }}
+                        transition={{ duration: 1, delay: index * 0.1 }}
+                        className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12"
+                    >
+                        <h3 className="text-3xl md:text-5xl font-serif text-zinc-200">
+                            {pillar.title}
+                        </h3>
+
+                        <div className="space-y-4 max-w-md">
+                            <p className="text-lg md:text-xl text-blue-100/80 italic font-light">
+                                {pillar.philosophy}
+                            </p>
+                            <p className="text-base md:text-lg text-zinc-500 font-light leading-relaxed">
+                                {pillar.description}
+                            </p>
+                        </div>
+                    </motion.div>
+                ))}
+            </div>
+
+        </section>
+    );
+}
