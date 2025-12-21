@@ -1,7 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import ArchitecturalGrid from '../three/ArchitecturalGrid';
+import dynamic from 'next/dynamic';
+
+const ArchitecturalGrid = dynamic(() => import('../three/ArchitecturalGrid'), {
+    ssr: false
+});
 
 const pillars = [
     {
@@ -32,7 +36,7 @@ const pillars = [
 
 export default function Architecture() {
     return (
-        <section className="bg-transparent py-32 px-6 md:px-12 relative z-20 overflow-hidden">
+        <section className="bg-transparent py-32 px-6 md:px-12 relative z-20">
             {/* Three.js Architectural Grid Layer */}
             <div className="absolute inset-0 pointer-events-none z-0">
                 <ArchitecturalGrid />

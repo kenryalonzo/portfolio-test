@@ -9,9 +9,9 @@ export default function FadeToBlack() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: "-20%" }}
             transition={{ duration: 2, ease: "easeIn" }}
-            className="relative h-screen w-full bg-gradient-to-b from-[#0A0A0D] via-black to-black flex items-end justify-center pb-16"
+            className="relative h-[60vh] w-full bg-gradient-to-b from-[#0A0A0D] via-black to-black flex items-end justify-center pb-16"
         >
-            {/* Optional: "End of transmission" message */}
+            {/* "End of transmission" message */}
             <motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: [0, 0.3, 0] }}

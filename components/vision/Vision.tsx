@@ -2,7 +2,12 @@
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
-import ThoughtParticles from '../three/ThoughtParticles';
+import dynamic from 'next/dynamic';
+
+// Dynamic import to avoid SSR issues with Three.js
+const ThoughtParticles = dynamic(() => import('../three/ThoughtParticles'), {
+    ssr: false
+});
 
 export default function Vision() {
     const containerRef = useRef<HTMLDivElement>(null);
@@ -48,7 +53,7 @@ export default function Vision() {
     const line4 = useMessageAnim(0.75);
 
     return (
-        <section ref={containerRef} className="relative h-[300vh] bg-[#0A0A0D] text-zinc-200 overflow-hidden">
+        <section ref={containerRef} className="relative h-[300vh] bg-[#0A0A0D] text-zinc-200">
             {/* Three.js Thought Particles Layer */}
             <div className="sticky top-0 h-screen w-full pointer-events-none z-0">
                 <ThoughtParticles />

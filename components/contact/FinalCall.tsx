@@ -1,7 +1,11 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import DepthFieldBokeh from '../three/DepthFieldBokeh';
+import dynamic from 'next/dynamic';
+
+const DepthFieldBokeh = dynamic(() => import('../three/DepthFieldBokeh'), {
+    ssr: false
+});
 
 export default function FinalCall() {
     return (
