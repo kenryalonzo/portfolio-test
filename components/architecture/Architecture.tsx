@@ -31,12 +31,13 @@ const pillars = [
 
 export default function Architecture() {
     return (
-        <section className="bg-[#0A0A0D] py-32 px-6 md:px-12 relative z-20">
+        <section className="bg-transparent py-32 px-6 md:px-12 relative z-20">
             <div className="max-w-7xl mx-auto mb-24 md:mb-32">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                     className="text-sm md:text-base text-zinc-500 tracking-[0.2em] uppercase text-center md:text-left"
                 >
                     The Architecture
@@ -49,24 +50,31 @@ export default function Architecture() {
                         key={pillar.title}
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ margin: "-10%" }}
-                        transition={{ duration: 1, delay: index * 0.1 }}
-                        className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12 relative"
+                        viewport={{ margin: "-10%", once: true }}
+                        transition={{
+                            duration: 1,
+                            delay: index * 0.1,
+                            ease: [0.22, 1, 0.36, 1]
+                        }}
+                        className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12 relative group"
                     >
-                        {/* Cinematic numbering */}
-                        <div className="absolute -top-1 left-0 text-xs font-mono text-zinc-700 tracking-wider">
+                        {/* Cinematic numbering with hover effect */}
+                        <motion.div
+                            className="absolute -top-1 left-0 text-xs font-mono text-zinc-700 tracking-wider transition-colors duration-500 group-hover:text-cyan-500/50"
+                        >
                             {pillar.number} —
-                        </div>
+                        </motion.div>
 
-                        <h3 className="text-3xl md:text-5xl font-serif text-zinc-200">
+                        <h3 className="text-3xl md:text-5xl font-serif text-zinc-200 transition-colors duration-500 group-hover:text-white">
                             {pillar.title}
                         </h3>
 
                         <div className="space-y-4 max-w-md">
-                            <p className="text-lg md:text-xl text-blue-100/80 italic font-light">
+                            {/* Philosophy with subtle glow on hover */}
+                            <p className="text-lg md:text-xl text-blue-100/80 italic font-light transition-all duration-500 group-hover:text-blue-100/95 group-hover:drop-shadow-[0_0_8px_rgba(74,158,255,0.15)]">
                                 {pillar.philosophy}
                             </p>
-                            <p className="text-base md:text-lg text-zinc-500 font-light leading-relaxed">
+                            <p className="text-base md:text-lg text-zinc-500 font-light leading-relaxed transition-colors duration-500 group-hover:text-zinc-400">
                                 {pillar.description}
                             </p>
                         </div>

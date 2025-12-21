@@ -4,6 +4,7 @@ import SelectedWorks from '@/components/works/SelectedWorks';
 import Architecture from '@/components/architecture/Architecture';
 import FinalCall from '@/components/contact/FinalCall';
 import StratifiedBackground from '@/components/ui/StratifiedBackground';
+import ActTransition from '@/components/ui/ActTransition';
 
 export default function Home() {
   return (
@@ -11,15 +12,16 @@ export default function Home() {
       <StratifiedBackground />
       <Hero />
 
+      <ActTransition />
       <Vision />
 
-      {/* Act III */}
+      <ActTransition />
       <SelectedWorks />
 
-      {/* Act IV */}
+      <ActTransition />
       <Architecture />
 
-      {/* Act V */}
+      <ActTransition />
       <FinalCall />
     </main>
   );
