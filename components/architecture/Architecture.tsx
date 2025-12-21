@@ -44,7 +44,37 @@ export default function Architecture() {
                 </motion.h2>
             </div>
 
-            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 md:gap-y-32">
+            {/* Connection Lines Container - Desktop Only */}
+            <div className="hidden md:block absolute inset-0 max-w-7xl mx-auto px-6 md:px-12 pointer-events-none">
+                {/* Vertical line connecting left column pillars (01 & 03) */}
+                <motion.div
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true, margin: "-20%" }}
+                    transition={{ duration: 1.5, delay: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-6 md:left-12 top-[15%] h-[70%] w-px bg-gradient-to-b from-transparent via-zinc-800/50 to-transparent origin-top"
+                />
+
+                {/* Vertical line connecting right column pillars (02 & 04) */}
+                <motion.div
+                    initial={{ scaleY: 0 }}
+                    whileInView={{ scaleY: 1 }}
+                    viewport={{ once: true, margin: "-20%" }}
+                    transition={{ duration: 1.5, delay: 0.7, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute right-6 md:right-12 top-[15%] h-[70%] w-px bg-gradient-to-b from-transparent via-zinc-800/50 to-transparent origin-top"
+                />
+
+                {/* Horizontal line connecting columns (subtle) */}
+                <motion.div
+                    initial={{ scaleX: 0 }}
+                    whileInView={{ scaleX: 1 }}
+                    viewport={{ once: true, margin: "-20%" }}
+                    transition={{ duration: 1.2, delay: 1, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-6 md:left-12 right-6 md:right-12 top-1/2 h-px bg-gradient-to-r from-transparent via-zinc-800/30 to-transparent origin-center"
+                />
+            </div>
+
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 md:gap-y-32 relative">
                 {pillars.map((pillar, index) => (
                     <motion.div
                         key={pillar.title}

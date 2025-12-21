@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 
 export default function FinalCall() {
     return (
-        <section className="relative min-h-[80vh] flex flex-col items-center justify-center bg-transparent px-6 text-center z-20 overflow-hidden">
+        <section className="relative min-h-[85vh] flex flex-col items-center justify-center bg-transparent px-6 text-center z-20 overflow-hidden">
 
             {/* Subtle backdrop blur for focus effect */}
             <div className="absolute inset-0 backdrop-blur-[0.5px] pointer-events-none" />
@@ -15,7 +15,7 @@ export default function FinalCall() {
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ margin: "-10%", once: true }}
                     transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-                    className="text-5xl md:text-7xl lg:text-9xl font-serif text-white tracking-tight"
+                    className="text-5xl md:text-7xl lg:text-9xl font-serif text-white tracking-tight leading-[1.1]"
                 >
                     Let's build <br className="hidden md:block" />
                     something <span className="italic text-zinc-400">timeless</span>.
@@ -60,10 +60,7 @@ export default function FinalCall() {
                 </motion.div>
             </div>
 
-            {/* Footer Credit */}
-            <div className="absolute bottom-8 text-zinc-800 text-xs tracking-widest uppercase">
-                © 2025 Visionary
-            </div>
+            {/* Footer Credit - Removed to let FadeToBlack handle the ending */}
         </section>
     );
 }
