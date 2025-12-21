@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import ArchitecturalGrid from '../three/ArchitecturalGrid';
 
 const pillars = [
     {
@@ -31,8 +32,13 @@ const pillars = [
 
 export default function Architecture() {
     return (
-        <section className="bg-transparent py-32 px-6 md:px-12 relative z-20">
-            <div className="max-w-7xl mx-auto mb-24 md:mb-32">
+        <section className="bg-transparent py-32 px-6 md:px-12 relative z-20 overflow-hidden">
+            {/* Three.js Architectural Grid Layer */}
+            <div className="absolute inset-0 pointer-events-none z-0">
+                <ArchitecturalGrid />
+            </div>
+
+            <div className="max-w-7xl mx-auto mb-24 md:mb-32 relative z-10">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -45,8 +51,7 @@ export default function Architecture() {
             </div>
 
             {/* Connection Lines Container - Desktop Only */}
-            <div className="hidden md:block absolute inset-0 max-w-7xl mx-auto px-6 md:px-12 pointer-events-none">
-                {/* Vertical line connecting left column pillars (01 & 03) */}
+            <div className="hidden md:block absolute inset-0 max-w-7xl mx-auto px-6 md:px-12 pointer-events-none z-5">
                 <motion.div
                     initial={{ scaleY: 0 }}
                     whileInView={{ scaleY: 1 }}
@@ -55,7 +60,6 @@ export default function Architecture() {
                     className="absolute left-6 md:left-12 top-[15%] h-[70%] w-px bg-gradient-to-b from-transparent via-zinc-800/50 to-transparent origin-top"
                 />
 
-                {/* Vertical line connecting right column pillars (02 & 04) */}
                 <motion.div
                     initial={{ scaleY: 0 }}
                     whileInView={{ scaleY: 1 }}
@@ -64,7 +68,6 @@ export default function Architecture() {
                     className="absolute right-6 md:right-12 top-[15%] h-[70%] w-px bg-gradient-to-b from-transparent via-zinc-800/50 to-transparent origin-top"
                 />
 
-                {/* Horizontal line connecting columns (subtle) */}
                 <motion.div
                     initial={{ scaleX: 0 }}
                     whileInView={{ scaleX: 1 }}
@@ -74,7 +77,7 @@ export default function Architecture() {
                 />
             </div>
 
-            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 md:gap-y-32 relative">
+            <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-24 md:gap-y-32 relative z-10">
                 {pillars.map((pillar, index) => (
                     <motion.div
                         key={pillar.title}
@@ -88,7 +91,6 @@ export default function Architecture() {
                         }}
                         className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12 relative group"
                     >
-                        {/* Cinematic numbering with hover effect */}
                         <motion.div
                             className="absolute -top-1 left-0 text-xs font-mono text-zinc-700 tracking-wider transition-colors duration-500 group-hover:text-cyan-500/50"
                         >
@@ -100,7 +102,6 @@ export default function Architecture() {
                         </h3>
 
                         <div className="space-y-4 max-w-md">
-                            {/* Philosophy with subtle glow on hover */}
                             <p className="text-lg md:text-xl text-blue-100/80 italic font-light transition-all duration-500 group-hover:text-blue-100/95 group-hover:drop-shadow-[0_0_8px_rgba(74,158,255,0.15)]">
                                 {pillar.philosophy}
                             </p>
