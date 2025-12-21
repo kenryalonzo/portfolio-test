@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useCallback } from 'react';
 
 interface AnimationFrameCallback {
     (time: number): void;
@@ -10,13 +10,19 @@ export function useAnimationFrame(
 ) {
     const requestRef = useRef<number>();
     const previousTimeRef = useRef<number>();
+    const callbackRef = useRef(callback);
+
+    // Update callback ref when callback changes
+    useEffect(() => {
+        callbackRef.current = callback;
+    }, [callback]);
 
     useEffect(() => {
         if (!isActive) return;
 
         const animate = (time: number) => {
             if (previousTimeRef.current !== undefined) {
-                callback(time);
+                callbackRef.current(time);
             }
             previousTimeRef.current = time;
             requestRef.current = requestAnimationFrame(animate);
@@ -28,6 +34,7 @@ export function useAnimationFrame(
             if (requestRef.current) {
                 cancelAnimationFrame(requestRef.current);
             }
+            previousTimeRef.current = undefined;
         };
-    }, [callback, isActive]);
+    }, [isActive]); // Only depend on isActive, not callback
 }

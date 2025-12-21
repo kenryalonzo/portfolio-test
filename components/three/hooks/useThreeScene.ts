@@ -33,26 +33,38 @@ export function useThreeScene(
         camera.position.z = 500;
         cameraRef.current = camera;
 
-        // Renderer setup
+        // Renderer setup with optimizations
         const renderer = new THREE.WebGLRenderer({
             canvas: canvasRef.current,
             alpha: options.alpha ?? true,
             antialias: options.antialias ?? true,
-            powerPreference: options.powerPreference ?? 'high-performance'
+            powerPreference: options.powerPreference ?? 'high-performance',
+            stencil: false, // Disable if not needed
+            depth: true,
+            logarithmicDepthBuffer: false // Only enable if needed for large scenes
         });
-        renderer.setSize(window.innerWidth, window.innerHeight);
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)); // Cap at 2x for performance
-        rendererRef.current = renderer;
 
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+        // Performance optimizations
+        renderer.sortObjects = false; // Disable if not needed
+        renderer.autoClear = true;
+
+        rendererRef.current = renderer;
         setIsReady(true);
 
-        // Handle resize
+        // Debounced resize handler
+        let resizeTimeout: NodeJS.Timeout;
         const handleResize = () => {
-            if (!cameraRef.current || !rendererRef.current) return;
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => {
+                if (!cameraRef.current || !rendererRef.current) return;
 
-            cameraRef.current.aspect = window.innerWidth / window.innerHeight;
-            cameraRef.current.updateProjectionMatrix();
-            rendererRef.current.setSize(window.innerWidth, window.innerHeight);
+                cameraRef.current.aspect = window.innerWidth / window.innerHeight;
+                cameraRef.current.updateProjectionMatrix();
+                rendererRef.current.setSize(window.innerWidth, window.innerHeight);
+            }, 100);
         };
 
         window.addEventListener('resize', handleResize);
@@ -60,9 +72,11 @@ export function useThreeScene(
         // Cleanup
         return () => {
             window.removeEventListener('resize', handleResize);
+            clearTimeout(resizeTimeout);
 
             if (rendererRef.current) {
                 rendererRef.current.dispose();
+                rendererRef.current.forceContextLoss();
                 rendererRef.current = null;
             }
 
