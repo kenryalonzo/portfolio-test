@@ -4,21 +4,25 @@ import { motion } from 'framer-motion';
 
 const pillars = [
     {
+        number: "01",
         title: "Structure",
         philosophy: "Scalable. Resilient. Intentional.",
         description: "I design systems before interfaces, ensuring clarity, performance, and longevity across every experience."
     },
     {
+        number: "02",
         title: "Motion",
         philosophy: "Emotion through movement.",
         description: "Motion is never decorative. It guides attention, creates rhythm, and reinforces meaning."
     },
     {
+        number: "03",
         title: "Experience",
         philosophy: "Designed for humans.",
         description: "Every interaction is deliberate. From first scroll to final action, the experience remains coherent and intuitive."
     },
     {
+        number: "04",
         title: "Execution",
         philosophy: "Precision over speed.",
         description: "Clean architecture, thoughtful implementation, and details that hold up over time."
@@ -27,7 +31,7 @@ const pillars = [
 
 export default function Architecture() {
     return (
-        <section className="bg-[#0B0B0E] py-32 px-6 md:px-12 relative z-20">
+        <section className="bg-[#0A0A0D] py-32 px-6 md:px-12 relative z-20">
             <div className="max-w-7xl mx-auto mb-24 md:mb-32">
                 <motion.h2
                     initial={{ opacity: 0, y: 20 }}
@@ -47,8 +51,13 @@ export default function Architecture() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ margin: "-10%" }}
                         transition={{ duration: 1, delay: index * 0.1 }}
-                        className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12"
+                        className="space-y-6 md:space-y-8 border-t border-white/5 pt-8 md:pt-12 relative"
                     >
+                        {/* Cinematic numbering */}
+                        <div className="absolute -top-1 left-0 text-xs font-mono text-zinc-700 tracking-wider">
+                            {pillar.number} —
+                        </div>
+
                         <h3 className="text-3xl md:text-5xl font-serif text-zinc-200">
                             {pillar.title}
                         </h3>

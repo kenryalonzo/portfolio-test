@@ -7,25 +7,25 @@ const projects = [
         title: "Doualair",
         role: "Frontend Architecture · Internal Ops",
         impact: "Designed to scale clarity across complex operations.",
-        color: "bg-emerald-950/30"
+        imageUrl: "/assets/projects/doualair.png"
     },
     {
         title: "Cynthia Cosmétique",
         role: "Experience Design · Branding",
         impact: "Built to translate brand emotion into digital motion.",
-        color: "bg-rose-950/30"
+        imageUrl: "/assets/projects/cynthia.png"
     },
     {
         title: "GreenTech",
         role: "System Design · Performance",
         impact: "Structured for performance, longevity, and trust.",
-        color: "bg-cyan-950/30"
+        imageUrl: "/assets/projects/greentech.png"
     }
 ];
 
 export default function SelectedWorks() {
     return (
-        <div className="bg-[#0B0B0E] relative z-20 pb-20">
+        <div className="bg-[#0A0A0D] relative z-20 pb-20">
             {/* Section Title */}
             <div className="pt-32 pb-20 px-6 text-center">
                 <span className="text-sm text-zinc-500 tracking-[0.2em] uppercase">Selected Works</span>
