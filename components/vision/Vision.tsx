@@ -1,16 +1,39 @@
 'use client';
 
-import { useRef } from 'react';
+import { useRef, useState, useEffect, useMemo } from 'react';
 import { motion, useScroll, useTransform, useSpring } from 'framer-motion';
 import dynamic from 'next/dynamic';
 
-// Dynamic import to avoid SSR issues with Three.js
-const ThoughtParticles = dynamic(() => import('../three/ThoughtParticles'), {
-    ssr: false
-});
+// Lazy load with loading fallback
+const ThoughtParticles = dynamic(
+    () => import('../three/ThoughtParticles'),
+    {
+        ssr: false,
+        loading: () => null // No loading indicator - invisible until ready
+    }
+);
+
+// Extract animation hook for reuse and clarity
+function useMessageAnimation(smoothProgress: ReturnType<typeof useSpring>, start: number) {
+    const opacity = useTransform(smoothProgress, [start, start + 0.08, start + 0.12], [0, 1, 1]);
+    const y = useTransform(smoothProgress, [start, start + 0.08], [15, 0]);
+    const letterSpacing = useTransform(smoothProgress, [start, start + 0.15], ['0em', '0.02em']);
+    return { opacity, y, letterSpacing };
+}
 
 export default function Vision() {
     const containerRef = useRef<HTMLDivElement>(null);
+    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+
+    // Check reduced motion
+    useEffect(() => {
+        if (typeof window === 'undefined') return;
+        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setPrefersReducedMotion(mediaQuery.matches);
+        const handler = (e: MediaQueryListEvent) => setPrefersReducedMotion(e.matches);
+        mediaQuery.addEventListener('change', handler);
+        return () => mediaQuery.removeEventListener('change', handler);
+    }, []);
 
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -18,58 +41,43 @@ export default function Vision() {
     });
 
     const smoothProgress = useSpring(scrollYProgress, {
-        stiffness: 40,
-        damping: 20
+        stiffness: prefersReducedMotion ? 100 : 40, // Faster if reduced motion
+        damping: prefersReducedMotion ? 30 : 20
     });
 
-    const useMessageAnim = (start: number, wordDelay: number = 0) => {
-        const opacity = useTransform(
-            smoothProgress,
-            [start, start + 0.08, start + 0.12],
-            [0, 1, 1]
-        );
-        const y = useTransform(
-            smoothProgress,
-            [start, start + 0.08],
-            [15, 0]
-        );
-
-        const letterSpacing = useTransform(
-            smoothProgress,
-            [start, start + 0.15],
-            ['0em', '0.02em']
-        );
-
-        return { opacity, y, letterSpacing, delay: wordDelay };
-    };
-
-    const line1 = useMessageAnim(0.1);
-    const line2Base = 0.3;
-    const line2Part1 = useMessageAnim(line2Base);
-    const line2Part2 = useMessageAnim(line2Base + 0.05);
-    const line3a = useMessageAnim(0.5);
-    const line3b = useMessageAnim(0.55);
-    const line3c = useMessageAnim(0.6);
-    const line4 = useMessageAnim(0.75);
+    // Memoized animations
+    const line1 = useMessageAnimation(smoothProgress, 0.1);
+    const line2Part1 = useMessageAnimation(smoothProgress, 0.3);
+    const line2Part2 = useMessageAnimation(smoothProgress, 0.35);
+    const line3a = useMessageAnimation(smoothProgress, 0.5);
+    const line3b = useMessageAnimation(smoothProgress, 0.55);
+    const line3c = useMessageAnimation(smoothProgress, 0.6);
+    const line4 = useMessageAnimation(smoothProgress, 0.75);
 
     return (
-        <section ref={containerRef} className="relative h-[300vh] bg-[#0A0A0D] text-zinc-200">
-            {/* Three.js Thought Particles Layer */}
-            <div className="sticky top-0 h-screen w-full pointer-events-none z-0">
-                <ThoughtParticles />
-            </div>
+        <section
+            ref={containerRef}
+            className="relative h-[300vh] bg-[#0A0A0D] text-zinc-200"
+            style={{ contain: 'layout style' }}
+            aria-label="Vision section - Design philosophy"
+        >
+            {/* Three.js Layer - Only render if no reduced motion preference */}
+            {!prefersReducedMotion && (
+                <div className="sticky top-0 h-screen w-full pointer-events-none z-0">
+                    <ThoughtParticles />
+                </div>
+            )}
 
             <div className="sticky top-0 h-screen flex flex-col items-center justify-center overflow-hidden px-6 z-10">
 
                 {/* Vignette effect */}
-                <div className="absolute inset-0 pointer-events-none">
-                    <div
-                        className="absolute inset-0"
-                        style={{
-                            background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10, 10, 13, 0.6) 100%)'
-                        }}
-                    />
-                </div>
+                <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                        background: 'radial-gradient(ellipse at center, transparent 40%, rgba(10, 10, 13, 0.6) 100%)'
+                    }}
+                    aria-hidden="true"
+                />
 
                 <div className="max-w-4xl w-full text-center space-y-16 md:space-y-24 relative z-10">
                     <div className="space-y-6">
@@ -97,49 +105,26 @@ export default function Vision() {
                             >
                                 intention
                             </motion.span>
-                            <motion.span
-                                style={{ opacity: line2Part2.opacity }}
-                                className="inline-block"
-                            >
-                                .
-                            </motion.span>
+                            <motion.span style={{ opacity: line2Part2.opacity }} className="inline-block">.</motion.span>
                         </div>
                     </div>
 
                     <div className="space-y-4 md:space-y-6">
-                        <motion.p
-                            style={{ opacity: line3a.opacity, y: line3a.y }}
-                            className="text-xl md:text-2xl text-zinc-300 font-light"
-                        >
+                        <motion.p style={{ opacity: line3a.opacity, y: line3a.y }} className="text-xl md:text-2xl text-zinc-300 font-light">
                             I observe.
                         </motion.p>
-                        <motion.p
-                            style={{ opacity: line3b.opacity, y: line3b.y }}
-                            className="text-xl md:text-2xl text-zinc-300 font-light"
-                        >
+                        <motion.p style={{ opacity: line3b.opacity, y: line3b.y }} className="text-xl md:text-2xl text-zinc-300 font-light">
                             I question.
                         </motion.p>
-                        <motion.p
-                            style={{ opacity: line3c.opacity, y: line3c.y }}
-                            className="text-xl md:text-2xl text-zinc-300 font-light"
-                        >
+                        <motion.p style={{ opacity: line3c.opacity, y: line3c.y }} className="text-xl md:text-2xl text-zinc-300 font-light">
                             I design before I build.
                         </motion.p>
                     </div>
 
-                    <div className="pt-8 md:pt-16 space-y-4">
-                        <motion.div
-                            style={{ opacity: line4.opacity, y: line4.y }}
-                            className="space-y-2"
-                        >
-                            <p className="text-2xl md:text-4xl font-serif text-zinc-100">
-                                Clarity creates trust.
-                            </p>
-                            <p className="text-2xl md:text-4xl font-serif text-zinc-400">
-                                Precision creates emotion.
-                            </p>
-                        </motion.div>
-                    </div>
+                    <motion.div style={{ opacity: line4.opacity, y: line4.y }} className="pt-8 md:pt-16 space-y-2">
+                        <p className="text-2xl md:text-4xl font-serif text-zinc-100">Clarity creates trust.</p>
+                        <p className="text-2xl md:text-4xl font-serif text-zinc-400">Precision creates emotion.</p>
+                    </motion.div>
                 </div>
             </div>
         </section>

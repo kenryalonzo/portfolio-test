@@ -1,42 +1,23 @@
 'use client';
 
-import { ReactLenis } from 'lenis/react';
 import { useEffect, useState } from 'react';
+import { ReactLenis } from 'lenis/react';
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-    const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
+    const [reducedMotion, setReducedMotion] = useState(false);
 
     useEffect(() => {
-        // Check for prefers-reduced-motion
-        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        setPrefersReducedMotion(mediaQuery.matches);
-
-        const handleChange = (e: MediaQueryListEvent) => {
-            setPrefersReducedMotion(e.matches);
-        };
-
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
+        const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+        setReducedMotion(mq.matches);
+        const h = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
+        mq.addEventListener('change', h);
+        return () => mq.removeEventListener('change', h);
     }, []);
 
-    // Disable smooth scroll if user prefers reduced motion
-    if (prefersReducedMotion) {
-        return <>{children}</>;
-    }
+    if (reducedMotion) return <>{children}</>;
 
     return (
-        <ReactLenis
-            root
-            options={{
-                lerp: 0.05,
-                duration: 1.5,
-                smoothWheel: true,
-                wheelMultiplier: 0.8,
-                touchMultiplier: 1.5, // Better mobile experience
-                infinite: false,
-                autoResize: true
-            }}
-        >
+        <ReactLenis root options={{ lerp: 0.05, duration: 1.5, smoothWheel: true, wheelMultiplier: 0.8, touchMultiplier: 1.5, infinite: false, autoResize: true }}>
             {children}
         </ReactLenis>
     );
