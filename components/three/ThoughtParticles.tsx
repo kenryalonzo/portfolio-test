@@ -17,9 +17,9 @@ import {
 } from 'three';
 
 // Constants extracted for clarity and potential reuse
-const PARTICLE_COUNT = 250;
-const PARTICLE_COLOR = 0x4A9EFF;
-const PARTICLE_OPACITY = 0.12;
+const PARTICLE_COUNT = 400;
+const PARTICLE_COLOR = 0x6BB3FF;
+const PARTICLE_OPACITY = 0.25;
 const MIN_RADIUS = 300;
 const MAX_RADIUS = 800;
 const CAMERA_Z = 500;
@@ -293,7 +293,7 @@ export default function ThoughtParticles() {
             ref={canvasRefCallback}
             className="absolute inset-0 w-full h-full pointer-events-none"
             style={{
-                opacity: 0.8,
+                opacity: 1,
                 contain: 'strict' // CSS containment for render optimization
             }}
             aria-hidden="true"

@@ -13,10 +13,10 @@ import {
     AdditiveBlending
 } from 'three';
 
-const GRID_SIZE = 20;
-const GRID_STEP = 50;
-const GRID_COLOR = 0x4A9EFF;
-const GRID_OPACITY = 0.08;
+const GRID_SIZE = 25;
+const GRID_STEP = 40;
+const GRID_COLOR = 0x6BB3FF;
+const GRID_OPACITY = 0.15;
 
 const VERTEX_SHADER = `
     uniform float time;
@@ -213,7 +213,7 @@ export default function ArchitecturalGrid() {
         <canvas
             ref={canvasRefCallback}
             className="absolute inset-0 w-full h-full pointer-events-none"
-            style={{ opacity: 0.6, contain: 'strict' }}
+            style={{ opacity: 0.9, contain: 'strict' }}
             aria-hidden="true"
         />
     );

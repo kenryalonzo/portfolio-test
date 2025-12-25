@@ -15,9 +15,9 @@ import {
     Material
 } from 'three';
 
-const ORB_COUNT = 18;
-const ORB_COLOR = 0x4A9EFF;
-const ORB_OPACITY = 0.05;
+const ORB_COUNT = 25;
+const ORB_COLOR = 0x7EC8FF;
+const ORB_OPACITY = 0.12;
 
 const VERTEX_SHADER = `
     varying vec3 vNormal;
@@ -265,7 +265,7 @@ export default function DepthFieldBokeh() {
         <canvas
             ref={canvasRefCallback}
             className="absolute inset-0 w-full h-full pointer-events-none"
-            style={{ opacity: 0.7, contain: 'strict' }}
+            style={{ opacity: 1, contain: 'strict' }}
             aria-hidden="true"
         />
     );
